@@ -317,46 +317,40 @@
     .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
     .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    /* New precipitant trigger — prominent first-screen advisory */
+    /* New precipitant trigger — compact first-screen advisory */
     .trigger-notice {
       background: var(--amber-soft);
       border: 1px solid var(--amber);
-      border-left: 5px solid var(--amber);
+      border-left: 4px solid var(--amber);
       border-radius: var(--radius-md);
-      padding: clamp(18px, 3vw, 26px);
-      margin: 0 0 26px;
-      box-shadow: var(--shadow-sm);
+      padding: 14px 18px;
+      margin: 0 0 22px;
       overflow-wrap: anywhere;
     }
-    .trigger-notice .trigger-kicker {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--amber);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
     .trigger-notice h2 {
-      margin: 0 0 8px;
-      font-size: clamp(19px, 3vw, 24px);
-      line-height: 1.35;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.45;
       font-weight: 800;
       word-break: keep-all;
     }
     .trigger-notice p {
-      margin: 0 0 12px;
-      line-height: 1.65;
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.6;
       word-break: keep-all;
     }
     .trigger-notice .trigger-word {
-      display: inline-block;
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--amber);
-      border-radius: var(--radius-sm);
-      padding: 5px 13px;
-      margin-bottom: 12px;
-      font-size: clamp(22px, 5vw, 30px);
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-size: 18px;
       line-height: 1.4;
       font-weight: 800;
     }
@@ -364,18 +358,12 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 14px;
-      margin-bottom: 10px;
+      gap: 6px 10px;
+      font-size: 13px;
       word-break: keep-all;
     }
     .trigger-notice .trigger-foot {
-      margin: 0;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -1236,16 +1224,12 @@
         </p>
 
         <aside class="trigger-notice" aria-labelledby="triggerTitle">
-          <span class="trigger-kicker">중요 · 4축 랜덤 생성 가이드</span>
-          <h2 id="triggerTitle">새로운 남자를 랜덤으로 등장시키려면?</h2>
-          <p>일반 롤플레이 중에도 강수 장면에 관련 키워드가 잡히면 주사위 로어북이 자동 호출될 수 있습니다. 다만 단순히 비가 온다는 묘사만으로는 4축 전체가 호출되지 않을 수도 있으므로, <strong>새 인물을 제대로 랜덤 추첨하고 싶을 때</strong> 아래 문구를 입력에 포함해 주세요.</p>
-          <code class="trigger-word">신규 강수체</code>
-          <p>주사위 생성기와 종족 · 성격 · 외모 · 말투 4축을 모두 호출하는 공통 트리거입니다.</p>
+          <h2 id="triggerTitle">4축 랜덤 추첨 추천 키워드 <code class="trigger-word">신규 강수체</code></h2>
+          <p>자연 강수 중에도 로어북이 호출될 수 있지만, 4축 전체를 호출하고 싶다면 입력에 이 키워드를 포함해 주세요. <span class="trigger-foot">(로어북 1~5번 ON)</span></p>
           <div class="trigger-example">
-            <span><strong>입력 예시:</strong> <span id="newPrecipitantExample">오늘 밤 옥상에 신규 강수체가 떨어진다.</span></span>
+            <span><strong>예시:</strong> <span id="newPrecipitantExample">오늘 밤 옥상에 신규 강수체가 떨어진다.</span></span>
             <button type="button" class="copy-btn" data-copy="newPrecipitantExample" aria-label="신규 강수체 입력 예시 복사">복사</button>
           </div>
-          <p class="trigger-foot">※ 로어북 1~5번이 ON 상태여야 합니다. 기존 등장인물에는 재추첨 금지 규칙이 적용됩니다.</p>
         </aside>
 
         <div class="hero-actions">
