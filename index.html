@@ -751,7 +751,38 @@
       gap: 8px;
     }
 
-    .axis-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .axis-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .axis-lock {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .axis-lock:hover { border-color: var(--accent); color: var(--accent); }
+    .axis-lock[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .axis-lock svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .axis-box.is-locked { border-left-width: 4px; }
+    .lock-hint {
+      margin: 9px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
     .axis-label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--muted); }
     .axis-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent); }
 
@@ -1320,6 +1351,10 @@
                   <span class="axis-num" id="a1Num">#01</span>
                   <span class="cat-tag" id="a1Cat">인간</span>
                 </div>
+                <button type="button" class="axis-lock" data-lock="species" aria-label="종족 축 고정" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <span>고정</span>
+                </button>
               </div>
               <div class="axis-title" id="a1Name">-</div>
               <p class="axis-desc" id="a1Desc">-</p>
@@ -1331,6 +1366,10 @@
                   <span class="axis-label">Axis 2 · 성격</span>
                   <span class="axis-num" id="a2Num">#01</span>
                 </div>
+                <button type="button" class="axis-lock" data-lock="personality" aria-label="성격 축 고정" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <span>고정</span>
+                </button>
               </div>
               <div class="axis-title" id="a2Name">-</div>
               <p class="axis-desc" id="a2Desc">-</p>
@@ -1342,6 +1381,10 @@
                   <span class="axis-label">Axis 3 · 외모</span>
                   <span class="axis-num" id="a3Num">#01</span>
                 </div>
+                <button type="button" class="axis-lock" data-lock="appearance" aria-label="외모 축 고정" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <span>고정</span>
+                </button>
               </div>
               <div class="tag-row" id="a3Tags"></div>
               <p class="axis-desc" id="a3Note">-</p>
@@ -1353,6 +1396,10 @@
                   <span class="axis-label">Axis 4 · 말투</span>
                   <span class="axis-num" id="a4Num">#01</span>
                 </div>
+                <button type="button" class="axis-lock" data-lock="speech" aria-label="말투 축 고정" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                  <span>고정</span>
+                </button>
               </div>
               <div class="axis-title" id="a4Name">-</div>
               <div class="tag-row" id="a4Endings"></div>
@@ -1375,6 +1422,7 @@
           </button>
           <button type="button" class="btn btn-secondary" id="copyTicketBtn">전표 복사</button>
         </div>
+        <p class="lock-hint">※ 마음에 드는 설정 축을 고정한 뒤 리롤해 보세요. 고정되지 않은 축만 다시 뽑히며, 기상은 매번 새로 관측됩니다.</p>
 
         <div class="history-bar" id="historyBar" hidden>
           <span class="history-k">최근 관측 이력</span>
@@ -1799,16 +1847,36 @@
       const state = {
         mode: 'namwoo',
         current: null,
-        history: []
+        history: [],
+        locks: { species: false, personality: false, appearance: false, speech: false }
       };
 
       const ticketEl = document.getElementById('ticket');
       const modeBtns = document.querySelectorAll('#simulator .seg-btn[data-mode]');
       const rollBtn = document.getElementById('rollBtn');
+      const lockBtns = document.querySelectorAll('#simulator .axis-lock[data-lock]');
       const historyBar = document.getElementById('historyBar');
       const historyList = document.getElementById('historyList');
 
       function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function pickAxis(key, arr) {
+        return state.current && state.locks[key] ? state.current[key] : pick(arr);
+      }
+      function renderLocks() {
+        lockBtns.forEach(function (btn) {
+          const locked = state.locks[btn.getAttribute('data-lock')];
+          btn.setAttribute('aria-pressed', String(locked));
+          btn.querySelector('span').textContent = locked ? '고정됨' : '고정';
+          btn.closest('.axis-box').classList.toggle('is-locked', locked);
+        });
+      }
+      lockBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const key = btn.getAttribute('data-lock');
+          state.locks[key] = !state.locks[key];
+          renderLocks();
+        });
+      });
       function peName(p) { return state.mode === 'yeowoo' && p.fName ? p.fName : p.name; }
       function apOf(a) {
         return {
@@ -1919,6 +1987,8 @@
             const idx = Number(btn.getAttribute('data-idx'));
             if (state.history[idx]) {
               state.current = state.history[idx];
+              Object.keys(state.locks).forEach(function (key) { state.locks[key] = false; });
+              renderLocks();
               renderTicket();
               renderHistory();
             }
@@ -1932,16 +2002,17 @@
             code: String(Math.floor(Math.random() * 9000) + 1000),
             grade: pick(GRADES_M),
             weather: pick(WEATHERS),
-            species: pick(AXIS_1),
-            personality: pick(AXIS_2),
-            appearance: pick(AXIS_3),
-            speech: pick(AXIS_4)
+            species: pickAxis('species', AXIS_1),
+            personality: pickAxis('personality', AXIS_2),
+            appearance: pickAxis('appearance', AXIS_3),
+            speech: pickAxis('speech', AXIS_4)
           };
           state.current = next;
           state.history.unshift(next);
           if (state.history.length > 6) state.history.pop();
           renderTicket();
           renderHistory();
+          renderLocks();
           ticketEl.classList.remove('rolling');
         };
         if (initial) run();
