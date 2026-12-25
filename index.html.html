@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>남우(男雨) 주의보 — 기상청 남우상황실</title>
+  <meta name="description" content="오늘 밤 22:30, 기압이 급락하면 하늘에서 성인 남자가 내립니다. 도시판타지 블랙코미디·로맨스 시뮬레이션 안내서 및 4축 관측 전표 시뮬레이터.">
+  <!-- Non-blocking Korean font load with safe system fallbacks -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
+  <style>
+    /* =====================================================================
+       Design Tokens — Overcast Paper (Light) & Rainy Night Slate (Dark)
+       ===================================================================== */
+    :root {
+      --bg: #F3F5F7;
+      --surface: #FFFFFF;
+      --tint: #EAEFF4;
+      --border: #D8DFE6;
+      --text: #1F2933;
+      --muted: #52606D;
+      --accent: #456078;
+      --accent-hover: #354C61;
+      --accent-soft: rgba(69, 96, 120, 0.10);
+      --amber: #A8763E;
+      --amber-soft: rgba(168, 118, 62, 0.12);
+      --sage: #4D6B65;
+      --sage-soft: rgba(77, 107, 101, 0.11);
+      --header-bg: rgba(243, 245, 247, 0.88);
+      --rain-line: rgba(69, 96, 120, 0.10);
+      --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.04), 0 4px 14px rgba(31, 41, 51, 0.03);
+      --shadow-md: 0 10px 30px rgba(31, 41, 51, 0.06);
+      --radius-sm: 10px;
+      --radius-md: 12px;
+      --radius-lg: 14px;
+      --font-sans: 'Pretendard', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Iowan Old Style', 'Noto Serif KR', 'Batang', Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+      --max-w: 1040px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #141920;
+      --surface: #1C232C;
+      --tint: #232C37;
+      --border: #2D3744;
+      --text: #E4E9EE;
+      --muted: #9AA6B2;
+      --accent: #7EA1BE;
+      --accent-hover: #97B6D0;
+      --accent-soft: rgba(126, 161, 190, 0.13);
+      --amber: #C79A63;
+      --amber-soft: rgba(199, 154, 99, 0.15);
+      --sage: #86ABA4;
+      --sage-soft: rgba(134, 171, 164, 0.14);
+      --header-bg: rgba(20, 25, 32, 0.88);
+      --rain-line: rgba(126, 161, 190, 0.09);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30), 0 4px 16px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    /* =====================================================================
+       Base Reset & Global Typography
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 68px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.7;
+      letter-spacing: -0.015em;
+      overflow-x: hidden;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; cursor: pointer; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.87em;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 28px; }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* =====================================================================
+       Sticky Minimalist Header
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 58px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand svg { width: 19px; height: 19px; color: var(--accent); }
+
+    .nav-scroll {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      min-width: 0;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav-scroll::-webkit-scrollbar { display: none; }
+    @media (max-width: 699px) { .nav-scroll { justify-content: flex-start; } }
+
+    .nav-link {
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.16s ease, background-color 0.16s ease;
+    }
+    .nav-link:hover { color: var(--text); background: var(--tint); }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
+    .theme-btn svg { width: 14px; height: 14px; color: var(--amber); }
+
+    /* =====================================================================
+       Hero Section — Subtle Rain Texture & Editorial Bulletin Cover
+       ===================================================================== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 52px 0 46px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 768px) {
+      .hero { padding: 72px 0 60px; }
+    }
+
+    .rain-texture {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          106deg,
+          transparent 0px,
+          transparent 44px,
+          var(--rain-line) 44px,
+          var(--rain-line) 45px,
+          transparent 45px,
+          transparent 130px
+        );
+      background-size: 180px 210px;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 82%, transparent 100%);
+      opacity: 0.72;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      font-family: var(--font-mono);
+      font-size: 11.8px;
+      font-weight: 700;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(168, 118, 62, 0.25);
+    }
+
+    .hero-badge.meta {
+      background: var(--surface);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .hero-title {
+      margin: 0 0 14px;
+      font-size: clamp(36px, 6.6vw, 56px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    .hero-title .hanja {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 0.74em;
+      color: var(--muted);
+      margin-left: 3px;
+    }
+
+    .hero-sub {
+      margin: 0 0 8px;
+      font-size: clamp(16.5px, 2.7vw, 19px);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .hero-hook {
+      margin: 0 0 26px;
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--muted);
+      max-width: 640px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 34px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    html[data-theme="dark"] .btn-primary { color: #12171D; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* 3-Column Mini Summary Bar */
+    .summary-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .summary-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .summary-cell {
+      background: var(--surface);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .summary-k {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .summary-v {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       Shared Section Structure
+       ===================================================================== */
+    .section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section:last-of-type { border-bottom: none; }
+    @media (min-width: 768px) { .section { padding: 68px 0; } }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 26px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(23px, 3.8vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 700px;
+      word-break: keep-all;
+    }
+
+    /* =====================================================================
+       Section 2: Worldview & Weather Classification
+       ===================================================================== */
+    .lore-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .lore-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .lore-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lore-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .lore-card h3 {
+      margin: 0 0 9px;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .lore-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+
+    .lore-card strong { color: var(--text); font-weight: 600; }
+
+    /* Spoiler-free Callout */
+    .callout {
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .callout-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .callout p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    /* Tier Row */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 640px) {
+      .tier-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .tier-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .tier-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tier-name { font-size: 14.5px; font-weight: 700; }
+    .tier-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+    /* Tabs */
+    .segmented {
+      display: inline-flex;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      margin-bottom: 14px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .seg-btn {
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-radius: 7px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .weather-list { display: grid; grid-template-columns: 1fr; gap: 9px; }
+
+    .weather-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .weather-row { flex-direction: row; align-items: center; gap: 20px; }
+    }
+
+    .weather-key {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 700;
+      min-width: 168px;
+      flex-shrink: 0;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    .weather-val {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.58;
+      word-break: keep-all;
+      flex: 1;
+    }
+
+    .weather-note { margin: 11px 0 0; font-size: 13px; color: var(--muted); }
+
+    /* =====================================================================
+       Section 3: 4-Axis Dispatch Ticket Simulator (관측 전표)
+       ===================================================================== */
+    .sim-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sim-disclaimer {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .ticket {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .ticket.rolling { opacity: 0.45; transform: translateY(2px); }
+
+    .ticket-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 20px;
+      background: var(--tint);
+      border-bottom: 1px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .ticket-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .t-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .t-badge.grade { background: var(--accent-soft); border-color: rgba(69, 96, 120, 0.25); color: var(--accent); }
+    .t-badge.dry { background: var(--amber-soft); border-color: rgba(168, 118, 62, 0.28); color: var(--amber); }
+
+    /* Visual Combo Row */
+    .ticket-hero {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    @media (min-width: 640px) { .ticket-hero { padding: 24px 24px 20px; } }
+
+    .emblem-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .emblem {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emblem.cat-수인 { background: var(--sage-soft); color: var(--sage); }
+    .emblem.cat-인외 { background: var(--amber-soft); color: var(--amber); }
+    .emblem svg { width: 24px; height: 24px; }
+
+    .gender-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .ticket-headline-wrap { min-width: 0; flex: 1; }
+
+    .ticket-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .ticket-headline {
+      margin: 0 0 10px;
+      font-size: clamp(20px, 3.6vw, 25px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+      word-break: keep-all;
+    }
+
+    .insight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--amber);
+      background: var(--amber-soft);
+      padding: 5px 10px;
+      border-radius: 7px;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    /* 4-Axis Grid */
+    .axes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--border);
+    }
+
+    @media (min-width: 600px) {
+      .axes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .axis-box {
+      background: var(--surface);
+      padding: 16px 18px;
+      border-left: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .axis-box.a2 { border-left-color: var(--sage); }
+    .axis-box.a3 { border-left-color: var(--amber); }
+    .axis-box.a4 { border-left-color: #6B7C93; }
+
+    .axis-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .axis-meta { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .axis-label { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--muted); }
+    .axis-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--accent); }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .cat-tag.cat-수인 { background: var(--sage-soft); color: var(--sage); }
+    .cat-tag.cat-인외 { background: var(--amber-soft); color: var(--amber); }
+
+    .axis-title { font-size: 15.8px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+    .axis-desc { margin: 0; font-size: 13px; line-height: 1.52; color: var(--muted); word-break: keep-all; }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .micro-tag {
+      font-size: 11.8px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .end-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    /* Dialogue Preview Strip */
+    .dialogue-bar {
+      padding: 16px 20px;
+      background: var(--tint);
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    @media (min-width: 640px) {
+      .dialogue-bar { padding: 16px 24px; flex-direction: row; align-items: baseline; gap: 14px; }
+    }
+    .dialogue-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .dialogue-v {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.62;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .stage-cue {
+      font-style: italic;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+
+    /* Action Bar */
+    .sim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    /* History Strip */
+    .history-bar {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .history-k {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .history-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hist-pill {
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .hist-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .hist-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* =====================================================================
+       Section 4: Practical Usage Guide
+       ===================================================================== */
+    .guide-group { margin-bottom: 36px; }
+    .guide-group:last-child { margin-bottom: 0; }
+
+    .guide-title {
+      margin: 0 0 12px;
+      font-size: 17.5px;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guide-idx {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .safe-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid rgba(77, 107, 101, 0.25);
+    }
+
+    /* Interactive Lorebook Checklist */
+    .check-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    .check-row:hover { background: var(--tint); }
+    .check-row:last-child { border-bottom: none; }
+
+    .check-left { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
+    .check-box {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.14s ease;
+    }
+    .check-row.checked .check-box {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FFFFFF;
+    }
+    .check-box svg { width: 12px; height: 12px; opacity: 0; }
+    .check-row.checked .check-box svg { opacity: 1; }
+
+    .check-name { font-size: 14px; font-weight: 700; word-break: break-all; }
+    .check-desc { margin: 2px 0 0; font-size: 13px; color: var(--muted); line-height: 1.52; }
+
+    .chip-state {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .chip-state.on { background: var(--sage-soft); color: var(--sage); }
+    .chip-state.off { background: var(--tint); color: var(--muted); border: 1px solid var(--border); }
+
+    /* Copy Note Cards */
+    .note-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 740px) {
+      .note-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 17px 19px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .note-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .note-title { font-size: 14.5px; font-weight: 700; }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid transparent;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+    .copy-btn:hover { border-color: var(--accent); }
+    .copy-btn.copied { background: var(--sage-soft); color: var(--sage); }
+
+    .note-pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12.6px;
+      line-height: 1.66;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      color: var(--text);
+    }
+
+    .guide-foot {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    /* =====================================================================
+       Section 5: FAQ Accordion
+       ===================================================================== */
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 4px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .faq-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .faq-item.open .faq-btn svg { transform: rotate(180deg); color: var(--accent); }
+
+    .faq-body {
+      display: none;
+      padding: 0 4px 18px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .faq-item.open .faq-body { display: block; animation: fadeIn 0.18s ease; }
+
+    /* =====================================================================
+       Footer & Toast
+       ===================================================================== */
+    .site-footer {
+      padding: 34px 0 48px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="남우상황실 홈">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          <path d="M12 12v4"/>
+          <path d="M12 12l2.2-1.8"/>
+        </svg>
+        <span>남우상황실</span>
+      </a>
+
+      <nav class="nav-scroll" aria-label="페이지 섹션">
+        <a href="#world" class="nav-link">세계관</a>
+        <a href="#simulator" class="nav-link">미리뽑기</a>
+        <a href="#guide" class="nav-link">실전 가이드</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <button type="button" class="theme-btn" id="themeToggle" aria-pressed="false" aria-label="주간 야간 테마 전환">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <span id="themeLabel">22:30 야간</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="rain-texture" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="badge-row">
+          <span class="hero-badge">기상특보 발효 예정 · 22:30</span>
+          <span class="hero-badge meta">R-906 · v0.7.0</span>
+        </div>
+
+        <h1 class="hero-title">남우<span class="hanja">(男雨)</span> 주의보</h1>
+        <p class="hero-sub">도시판타지 블랙코미디 · 로맨스 시뮬레이션 안내서</p>
+        <p class="hero-hook">
+          고도 10~15m 감속 부력막 덕분에 떨어지는 본인은 멀쩡합니다. 대신 지붕, 차 보닛, 에어컨 실외기, 빨래 건조대가 조용히 대신 고생합니다.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#simulator" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+            </svg>
+            <span>강수체 미리뽑기</span>
+          </a>
+          <a href="#guide" class="btn btn-secondary">
+            <span>여우 · 휴업 · 로어북 가이드</span>
+          </a>
+        </div>
+
+        <div class="summary-bar" role="region" aria-label="핵심 관측 요약">
+          <div class="summary-cell">
+            <span class="summary-k">발생 시각</span>
+            <span class="summary-v">22:30 전후</span>
+          </div>
+          <div class="summary-cell">
+            <span class="summary-k">임시 보호 기한</span>
+            <span class="summary-v">7일</span>
+          </div>
+          <div class="summary-cell">
+            <span class="summary-k">조합 경우의 수</span>
+            <span class="summary-v">30 × 24 × 20 × 16 = 230,400종</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Worldview & Weather Classification (Spoiler-Free) -->
+    <section class="section" id="world">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 · Worldview &amp; Weather</span>
+          <h2 class="section-title">세계관 &amp; 기상 분류</h2>
+        </div>
+
+        <div class="lore-cards">
+          <article class="lore-card">
+            <span class="lore-num">RULE 01</span>
+            <h3>고고도 인간 강수 &amp; 충격의 법칙</h3>
+            <p>10~15m 상공에서 <strong>감속 부력막</strong>이 켜져 본인은 무사하지만, 체중 충격은 고스란히 <strong>차 보닛·지붕·실외기·건조대</strong>로 넘어갑니다. 젖은 일상복에 신분증과 현금은 0원(건기형만 뽀송).</p>
+          </article>
+
+          <article class="lore-card">
+            <span class="lore-num">RULE 02</span>
+            <h3>7일 임시 보호법</h3>
+            <p>사유지 낙하 시 <strong>7일 내 구청 신고 필수</strong>. 합의하면 정식 시민 등록(동거인·직원·파트너)이 가능하지만, 거부·유기 시 <strong>야간 수거반</strong>이 이송하며 미신고 은닉은 과태료 대상입니다.</p>
+          </article>
+
+          <article class="lore-card">
+            <span class="lore-num">RULE 03</span>
+            <h3>양극화된 도시 풍경</h3>
+            <p>천창·착지 매트를 갖춘 <strong>‘채집형 주거지’</strong>와 강화 <strong>‘무풍 구역’</strong>으로 나뉜 도시. 강철 살 <strong>방남 우산</strong>, 남우 파손 보험, 옥상 베팅, 보호권 양도 글이 일상입니다.</p>
+          </article>
+        </div>
+
+        <!-- Spoiler-Free Callout -->
+        <aside class="callout" aria-label="당국 공식 공지">
+          <span class="callout-label">공식 발표 안내 · 「강수 후유증」</span>
+          <p>
+            공식 발표상 모든 강수체는 백지 상태의 신규 개체로 분류됩니다. 다만 가끔 이전 직장이나 신분증 번호를 말하는 사례가 보고되며, 당국에서는 이를 <strong>「강수 후유증」</strong>으로 처리합니다.
+          </p>
+        </aside>
+
+        <!-- Character Tiers -->
+        <div class="tier-grid" aria-label="캐릭터 티어 안내">
+          <div class="tier-box">
+            <span class="tier-tag">FULL 4-AXIS</span>
+            <span class="tier-name">주요 강수체</span>
+            <span class="tier-desc">종족 · 성격 · 외모 · 말투 4축 풀 조합 적용</span>
+          </div>
+          <div class="tier-box">
+            <span class="tier-tag">3-AXIS LIGHT</span>
+            <span class="tier-name">네임드 현지 NPC</span>
+            <span class="tier-desc">인간 고정 · 성격 + 외모 + 말투 3축만 적용</span>
+          </div>
+          <div class="tier-box">
+            <span class="tier-tag">0-AXIS</span>
+            <span class="tier-name">엑스트라</span>
+            <span class="tier-desc">이웃, 구청 직원, 보험사 등 생활감 있는 일반인</span>
+          </div>
+        </div>
+
+        <!-- Interactive Weather Tabs -->
+        <div class="segmented" role="tablist" aria-label="기상 분류 탭">
+          <button type="button" class="seg-btn active" role="tab" aria-selected="true" aria-controls="panel-grade" id="tab-grade">기상 상황별 낙하체 설정 안내</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="panel-type" id="tab-type">보조 태그 · 건기형 구분</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-grade" role="tabpanel" aria-labelledby="tab-grade">
+          <div class="weather-list">
+            <div class="weather-row">
+              <div class="weather-key"><span class="dot" style="background:#6B8BA0;"></span>이슬남우</div>
+              <p class="weather-val">1~2명의 고립 낙하. <strong>희귀 특성(인외·특수 종족 등)</strong>이 섞여 떨어질 확률이 높음.</p>
+            </div>
+            <div class="weather-row">
+              <div class="weather-key"><span class="dot" style="background:#456078;"></span>국지성 소나기</div>
+              <p class="weather-val">특정 구역에 10~30분간 집중적으로 내리는 소규모 강수.</p>
+            </div>
+            <div class="weather-row">
+              <div class="weather-key"><span class="dot" style="background:#2E4558;"></span>집중남우 / 호우</div>
+              <p class="weather-val">기압 급락과 함께 일어나는 대규모 집단 강수.</p>
+            </div>
+            <div class="weather-row">
+              <div class="weather-key"><span class="dot" style="background:#A8763E;"></span>우박형 이상기류</div>
+              <p class="weather-val"><strong>위험 특보</strong>. 성격이 거칠거나, 범죄 이력, 또는 위험한 성향의 강수체가 섞여 떨어짐.</p>
+            </div>
+            <div class="weather-row">
+              <div class="weather-key"><span class="dot" style="background:#4D6B65;"></span>여우(女雨)</div>
+              <p class="weather-val">드물게 떨어지는 <strong>성인 여성 강수체</strong> (유저가 별도로 옵트인할 때만 활성화).</p>
+            </div>
+          </div>
+          <p class="weather-note">※ <strong>건기형</strong>만 유일하게 비를 맞지 않고 바싹 마른 상태로 착지하며, <code>온난전선 · 저기압 · 돌풍 · 열대야</code>는 낙하체 성격이나 종족을 바꾸지 않고 도착 당시 공기·젖음 정도만 연출하는 보조 태그입니다.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-type" role="tabpanel" aria-labelledby="tab-type">
+          <div class="weather-list">
+            <div class="weather-row">
+              <div class="weather-key"><span class="dot" style="background:#8B96A3;"></span>건기형</div>
+              <p class="weather-val">주변은 비가 오지만 착지 구역만 말라 있어, 유일하게 <strong>바싹 마른 상태</strong>로 도착.</p>
+            </div>
+            <div class="weather-row">
+              <div class="weather-key"><span class="dot" style="background:#567089;"></span>온난전선 · 저기압 · 돌풍 · 열대야</div>
+              <p class="weather-val">낙하체 성격·종족·외모·말투를 덮어쓰지 않고, 도착 당시의 젖음·수증기·바람·온도만 연출하는 보조 태그.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 4-Axis Dispatch Ticket Simulator -->
+    <section class="section" id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 · Dispatch Ticket Simulator</span>
+    <!-- 2. Worldview (Spoiler-Free) -->
+    <section class="section" id="world">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">01 · Worldview</span>
+          <h2 class="section-title">세계관</h2>
+        </div>
+
+        <div class="lore-cards">
+          <article class="lore-card">
+            <span class="lore-num">RULE 01</span>
+            <h3>고고도 인간 강수 &amp; 충격의 법칙</h3>
+            <p>10~15m 상공에서 <strong>감속 부력막</strong>이 켜져 본인은 무사하지만, 체중 충격은 고스란히 <strong>차 보닛·지붕·실외기·건조대</strong>로 넘어갑니다. 젖은 일상복에 신분증과 현금은 0원(건기형만 뽀송).</p>
+          </article>
+
+          <article class="lore-card">
+            <span class="lore-num">RULE 02</span>
+            <h3>7일 임시 보호법</h3>
+            <p>사유지 낙하 시 <strong>7일 내 구청 신고 필수</strong>. 합의하면 정식 시민 등록(동거인·직원·파트너)이 가능하지만, 거부·유기 시 <strong>야간 수거반</strong>이 이송하며 미신고 은닉은 과태료 대상입니다.</p>
+          </article>
+
+          <article class="lore-card">
+            <span class="lore-num">RULE 03</span>
+            <h3>양극화된 도시 풍경</h3>
+            <p>천창·착지 매트를 갖춘 <strong>‘채집형 주거지’</strong>와 강화 <strong>‘무풍 구역’</strong>으로 나뉜 도시. 강철 살 <strong>방남 우산</strong>, 남우 파손 보험, 옥상 베팅, 보호권 양도 글이 일상입니다.</p>
+          </article>
+        </div>
+
+        <!-- Spoiler-Free Callout -->
+        <aside class="callout" aria-label="당국 공식 공지">
+          <span class="callout-label">공식 발표 안내 · 「강수 후유증」</span>
+          <p>
+            공식 발표상 모든 강수체는 백지 상태의 신규 개체로 분류됩니다. 다만 가끔 이전 직장이나 신분증 번호를 말하는 사례가 보고되며, 당국에서는 이를 <strong>「강수 후유증」</strong>으로 처리합니다.
+          </p>
+        </aside>
+
+        <!-- Character Tiers -->
+        <div class="tier-grid" style="margin-bottom:0;" aria-label="캐릭터 티어 안내">
+          <div class="tier-box">
+            <span class="tier-tag">FULL 4-AXIS</span>
+            <span class="tier-name">주요 강수체</span>
+            <span class="tier-desc">종족 · 성격 · 외모 · 말투 4축 풀 조합 적용</span>
+          </div>
+          <div class="tier-box">
+            <span class="tier-tag">3-AXIS LIGHT</span>
+            <span class="tier-name">네임드 현지 NPC</span>
+            <span class="tier-desc">인간 고정 · 성격 + 외모 + 말투 3축만 적용</span>
+          </div>
+          <div class="tier-box">
+            <span class="tier-tag">0-AXIS</span>
+            <span class="tier-name">엑스트라</span>
+            <span class="tier-desc">이웃, 구청 직원, 보험사 등 생활감 있는 일반인</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 4-Axis Dispatch Ticket Simulator -->
+    <section class="section" id="simulator">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">02 · Dispatch Ticket Simulator</span>
+          <h2 class="section-title">강수체 미리뽑기 — 관측 전표</h2>
+          <p class="section-desc">4축 로어북 전체 데이터를 그대로 담았습니다. 버튼을 눌러 조합을 관측해 보세요.</p>
+        </div>
+
+        <div class="sim-top-bar">
+          <div class="segmented" role="group" aria-label="남우 여우 전환">
+            <button type="button" class="seg-btn active" data-mode="namwoo" aria-label="남우 모드">남우 (男雨)</button>
+            <button type="button" class="seg-btn" data-mode="yeowoo" aria-label="여우 모드">여우 (女雨)</button>
+          </div>
+          <span class="sim-disclaimer">※ 맛보기 시뮬레이터이며 실제 채팅 주사위와 연동되지 않습니다.</span>
+        </div>
+
+        <div class="ticket" id="ticket" aria-live="polite">
+          <div class="ticket-header">
+            <span id="ticketMeta">#OBS-0412 · 관측 시각 22:30</span>
+            <div class="ticket-badges">
+              <span class="t-badge grade" id="gradeBadge">국지성 소나기</span>
+              <span class="t-badge" id="weatherBadge">저기압</span>
+            </div>
+          </div>
+
+          <div class="ticket-hero">
+            <div class="emblem-wrap">
+              <div class="emblem" id="emblem" aria-hidden="true"></div>
+              <span class="gender-chip" id="genderChip">남우</span>
+            </div>
+            <div class="ticket-headline-wrap">
+              <div class="ticket-sub" id="ticketSub">인간 · #01 × #01</div>
+              <h3 class="ticket-headline" id="ticketHeadline">-</h3>
+              <div class="insight-badge" id="insightBadge">-</div>
+            </div>
+          </div>
+
+          <div class="axes-grid">
+            <div class="axis-box a1">
+              <div class="axis-head">
+                <div class="axis-meta">
+                  <span class="axis-label">Axis 1 · 종족</span>
+                  <span class="axis-num" id="a1Num">#01</span>
+                  <span class="cat-tag" id="a1Cat">인간</span>
+                </div>
+              </div>
+              <div class="axis-title" id="a1Name">-</div>
+              <p class="axis-desc" id="a1Desc">-</p>
+            </div>
+
+            <div class="axis-box a2">
+              <div class="axis-head">
+                <div class="axis-meta">
+                  <span class="axis-label">Axis 2 · 성격</span>
+                  <span class="axis-num" id="a2Num">#01</span>
+                </div>
+              </div>
+              <div class="axis-title" id="a2Name">-</div>
+              <p class="axis-desc" id="a2Desc">-</p>
+            </div>
+
+            <div class="axis-box a3">
+              <div class="axis-head">
+                <div class="axis-meta">
+                  <span class="axis-label">Axis 3 · 외모</span>
+                  <span class="axis-num" id="a3Num">#01</span>
+                </div>
+              </div>
+              <div class="tag-row" id="a3Tags"></div>
+              <p class="axis-desc" id="a3Note">-</p>
+            </div>
+
+            <div class="axis-box a4">
+              <div class="axis-head">
+                <div class="axis-meta">
+                  <span class="axis-label">Axis 4 · 말투</span>
+                  <span class="axis-num" id="a4Num">#01</span>
+                </div>
+              </div>
+              <div class="axis-title" id="a4Name">-</div>
+              <div class="tag-row" id="a4Endings"></div>
+            </div>
+          </div>
+
+          <div class="dialogue-bar">
+            <span class="dialogue-k">첫 대사 미리보기</span>
+            <p class="dialogue-v" id="dialogueText">-</p>
+          </div>
+        </div>
+
+        <div class="sim-actions">
+          <button type="button" class="btn btn-primary" id="rollBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+            </svg>
+            <span id="rollBtnLabel">다음 강수체 관측하기</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="copyTicketBtn">전표 복사</button>
+        </div>
+
+        <div class="history-bar" id="historyBar" hidden>
+          <span class="history-k">최근 관측 이력</span>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Practical Usage Guide -->
+    <section class="section" id="guide">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">03 · Practical Guide</span>
+          <h2 class="section-title">실전 이용 가이드</h2>
+          <p class="section-desc">정실이 생긴 뒤 로어북 관리법, 여우(女雨) 전환, 낙하 휴업 유저노트를 바로 복사해 사용하세요.</p>
+        </div>
+
+        <!-- A. Lorebook Checklist -->
+        <div class="guide-group">
+          <h3 class="guide-title"><span class="guide-idx">A</span>정실 생기면 로어북 끄는 타이밍</h3>
+          <div class="check-panel" id="loreChecklist">
+            <div class="check-row checked" role="checkbox" aria-checked="true" tabindex="0">
+              <div class="check-left">
+                <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div>
+                  <div class="check-name">[Global] Modern Spoken Korean &amp; Anti-Cliché</div>
+                  <p class="check-desc">현대생활구어체·반클리셰 규칙. 정실 고정 후에도 상시 ON 유지 권장.</p>
+                </div>
+              </div>
+              <span class="chip-state on">상시 ON 유지</span>
+            </div>
+
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="check-left">
+                <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div>
+                  <div class="check-name">[Dice] Zero-Math 4-Axis Generator</div>
+                  <p class="check-desc">신규 강수체·네임드 NPC 첫 등장 추첨기. 정실 고정 후 OFF.</p>
+                </div>
+              </div>
+              <span class="chip-state off">정실 고정 후 OFF</span>
+            </div>
+
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="check-left">
+                <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div>
+                  <div class="check-name">[Axis 1] Species (01-30)</div>
+                  <p class="check-desc">종족 1:1:1 비율표. 정실 고정 후 OFF.</p>
+                </div>
+              </div>
+              <span class="chip-state off">정실 고정 후 OFF</span>
+            </div>
+
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="check-left">
+                <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div>
+                  <div class="check-name">[Axis 2] Personality (01-24)</div>
+                  <p class="check-desc">성격 아키타입 24종. 정실 고정 후 OFF.</p>
+                </div>
+              </div>
+              <span class="chip-state off">정실 고정 후 OFF</span>
+            </div>
+
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="check-left">
+                <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div>
+                  <div class="check-name">[Axis 3] Visual Appearance (01-20)</div>
+                  <p class="check-desc">나이대·체격·얼굴상·포인트 20종. 정실 고정 후 OFF.</p>
+                </div>
+              </div>
+              <span class="chip-state off">정실 고정 후 OFF</span>
+            </div>
+
+            <div class="check-row" role="checkbox" aria-checked="false" tabindex="0">
+              <div class="check-left">
+                <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div>
+                  <div class="check-name">[Axis 4] Korean Speech Register (01-16)</div>
+                  <p class="check-desc">한국어 말투·종결어미 앵커 16종. 정실 고정 후 OFF.</p>
+                </div>
+              </div>
+              <span class="chip-state off">정실 고정 후 OFF</span>
+            </div>
+          </div>
+          <p class="guide-foot">※ 다시 새 강수체를 받고 싶을 때 1~5번 엔트리만 도로 켜면 됩니다. 이미 등장한 캐릭터는 본문 고정 규칙으로 유지됩니다.</p>
+        </div>
+
+        <!-- B. Yeowoo Guide -->
+        <div class="guide-group">
+          <h3 class="guide-title"><span class="guide-idx">B</span>여우(女雨) 내리는 법</h3>
+          <p class="guide-foot" style="margin:0 0 12px;">봇카드 기본값은 남우 중심이며, <code>여우(女雨)</code>는 유저가 원할 때만 열리는 희귀 옵션입니다.</p>
+          <div class="note-grid two">
+            <div class="note-card">
+              <div class="note-head">
+                <span class="note-title">① 장기 전환용 유저노트</span>
+                <button type="button" class="copy-btn" data-copy="yeowooLong" aria-label="장기 전환용 유저노트 복사">복사</button>
+              </div>
+              <pre class="note-pre" id="yeowooLong">[강수 설정] 이 세션에서는 남우 대신 성인 여성이 낙하하는 '여우(女雨)' 현상을 활성화한다. 등장하는 강수체의 종족·성격·말투(1·2·4축)는 그대로 조합하고, 외모(3축)는 성인 여성형 인상으로 자연스럽게 치환한다.</pre>
+            </div>
+
+            <div class="note-card">
+              <div class="note-head">
+                <span class="note-title">② 혼합 강수용 유저노트</span>
+                <button type="button" class="copy-btn" data-copy="yeowooMix" aria-label="혼합 강수용 유저노트 복사">복사</button>
+              </div>
+              <pre class="note-pre" id="yeowooMix">[강수 설정] 이 세션에서는 남우와 성인 여성이 함께 내리는 혼합 강수를 허용한다. 외모(3축)는 각 인물의 성별에 맞게 자연스럽게 반영한다.</pre>
+            </div>
+          </div>
+
+          <div class="note-card" style="margin-top:12px;">
+            <div class="note-head">
+              <span class="note-title">③ 이번 턴 1명 즉시 소환 OOC</span>
+              <button type="button" class="copy-btn" data-copy="yeowooOoc" aria-label="이번 턴 1명 즉시 소환 OOC 복사">복사</button>
+            </div>
+            <pre class="note-pre" id="yeowooOoc">(OOC: 이번 턴에 떨어지는 신규 강수체는 성인 여성(여우)으로 등장시켜 주세요. 1·2·4축 조합은 유지하고 3축 외모는 여성형으로 자연스럽게 치환해 묘사해 주세요.)</pre>
+          </div>
+          <p class="guide-foot">※ 로어북을 꺼둔 상태라면 ①/②를 넣어도 새 인물이 자동 추첨되지 않을 수 있으니 소환 전엔 로어북을 켜거나 직접 특징을 적어주면 됩니다.</p>
+        </div>
+
+        <!-- C. Hiatus User Note -->
+        <div class="guide-group">
+          <h3 class="guide-title">
+            <span class="guide-idx">C</span>낙하 휴업용 유저노트
+            <span class="safe-badge">로어북 트리거 키워드 비포함 확인됨</span>
+          </h3>
+          <div class="note-grid two">
+            <div class="note-card">
+              <div class="note-head">
+                <span class="note-title">기본형</span>
+                <button type="button" class="copy-btn" data-copy="hiatusDefault" aria-label="낙하 휴업 기본형 복사">복사</button>
+              </div>
+              <pre class="note-pre" id="hiatusDefault">[진행 메모] 당분간 우리 구역은 맑고 잠잠한 밤이 이어진다. 새로운 인물의 등장은 잠시 보류하고, 현재 함께 있는 기존 인물들과의 일상과 관계 전개에만 집중한다.</pre>
+            </div>
+
+            <div class="note-card">
+              <div class="note-head">
+                <span class="note-title">한 줄 미니멀</span>
+                <button type="button" class="copy-btn" data-copy="hiatusMini" aria-label="낙하 휴업 한 줄 미니멀 복사">복사</button>
+              </div>
+              <pre class="note-pre" id="hiatusMini">[진행 메모] 추가 인물 등장 보류. 현재 등장한 인물들과의 서사에만 집중.</pre>
+            </div>
+          </div>
+          <p class="guide-foot">※ 키워드 충돌은 없지만 모델 특성상 100% 절대 지킨다는 보장은 없으며, 로어북(1~5번)까지 함께 꺼두면 훨씬 안정적입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FAQ Accordion -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">04 · FAQ</span>
+          <h2 class="section-title">자주 묻는 질문</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Q. 카드 파일은 어디 있나요?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">이 페이지는 안내용 정적 문서입니다. <code>{{user}}</code> 수정본 카드는 배포 게시글에 별도로 첨부된 파일을 받아 사용하세요.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Q. 플레이 도중 기존 캐릭터 설정이 자꾸 바뀌지 않나요?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">카드에 <strong>Strict Character Lock</strong>이 걸려 있어 첫 등장 이후 종족·성격·외모·말투·기상 유형·버릇이 영구 고정됩니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Q. 시작 역할이 정해져 있나요?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">오픈 페르소나 샌드박스입니다. 집주인/세입자, 차주, 구청 공무원, 수거반, 보험사 손해사정사, 뒷골목 브로커, 같이 떨어진 강수체 모두 가능합니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Q. 「강수 후유증」이 뭔가요?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">공식적으론 단순 착지 쇼크로 처리되는 현상입니다. 자세한 내막은 스포일러 방지를 위해 직접 플레이하며 확인하시길 권장합니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Q. 오브젝헤드는 어떤 식으로 나오나요?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">일상 사물 머리로 등장하며, 깜빡임·표시등·미세한 기계음으로 감정을 표현합니다. 말투는 다른 종족과 마찬가지로 현대생활구어체 그대로 씁니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Q. 로어북 껐다가 나중에 다시 켜도 되나요?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">네. 2회차나 새 동거인을 받고 싶을 때 1~5번만 ON하면 되고, 이미 등장한 캐릭터는 그대로 유지됩니다.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-btn" aria-expanded="false">
+              <span>Q. 시뮬레이터 결과가 실제 채팅에 이어지나요?</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-body">아니요, 맛보기 전용입니다. 다만 원하는 조합이 나왔다면 <strong>전표 복사</strong> 버튼으로 복사해 유저노트나 첫 턴 지시문에 붙여넣어 응용할 수 있습니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      〈남우(男雨) 주의보〉 · 제작 R-906 · v0.7.0 · 기상청 남우상황실 안내 페이지
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">복사됨</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------------------
+         Theme Toggle (주간 / 22:30 야간)
+         --------------------------------------------------------------------- */
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabel = document.getElementById('themeLabel');
+      const themeIcon = document.getElementById('themeIcon');
+      const MOON = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+
+      function setTheme(t) {
+        const dark = t === 'dark';
+        root.setAttribute('data-theme', t);
+        themeToggle.setAttribute('aria-pressed', String(dark));
+        themeLabel.textContent = dark ? '주간' : '22:30 야간';
+        themeIcon.innerHTML = dark ? SUN : MOON;
+        try { localStorage.setItem('namwoo-theme', t); } catch (e) {}
+      }
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('namwoo-theme') || 'light'; } catch (e) {}
+      setTheme(savedTheme);
+      themeToggle.addEventListener('click', function () {
+        setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      });
+
+      /* ---------------------------------------------------------------------
+         Toast & Safe Clipboard Copy (with execCommand fallback)
+         --------------------------------------------------------------------- */
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg || '복사됨';
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1700);
+      }
+      function copyFallback(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (e) { return false; }
+      }
+      function copyText(text, cb) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { cb(true); }).catch(function () { cb(copyFallback(text)); });
+        } else {
+          cb(copyFallback(text));
+        }
+      }
+
+      /* ---------------------------------------------------------------------
+         Weather Tabs
+         --------------------------------------------------------------------- */
+      const tabBtns = document.querySelectorAll('#world .seg-btn');
+      const tabPanels = document.querySelectorAll('#world .tab-panel');
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const id = btn.getAttribute('aria-controls');
+          tabBtns.forEach(function (b) {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', String(on));
+          });
+          tabPanels.forEach(function (p) { p.classList.toggle('active', p.id === id); });
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         4-Axis Simulator Data (Exact Lorebook Lists: 30 / 24 / 20 / 16)
+         --------------------------------------------------------------------- */
+      const GRADES_M = ['이슬남우', '국지성 소나기', '집중남우 / 호우', '우박형 이상기류'];
+      const WEATHERS = ['온난전선', '저기압', '돌풍', '열대야', '건기형'];
+
+      const AXIS_1 = [
+        { n: '01', cat: '인간', name: '평범한 현대 시민', desc: '회사원·대학생·알바생, 일상적인 바이브' },
+        { n: '02', cat: '인간', name: '엘리트 전문가', desc: '의사·변호사·연구원, 단정한 프로 인상' },
+        { n: '03', cat: '인간', name: '체육계/현장직', desc: '운동선수·트레이너·현장직, 탄탄한 행동력' },
+        { n: '04', cat: '인간', name: '크리에이티브/자유인', desc: '뮤지션·작가·바텐더·사진가, 자유로운 생활감' },
+        { n: '05', cat: '인간', name: '유복한 집안 후계자', desc: '과하지 않은 고급 차림, 정돈된 태도' },
+        { n: '06', cat: '인간', name: '뒷골목/능숙한 해결사', desc: '전직 해결사·꾼·도박사 감각' },
+        { n: '07', cat: '인간', name: '제복/공공직', desc: '형사·소방관·파일럿·경호원, 절도 있는 존재감' },
+        { n: '08', cat: '인간', name: '테크/메이커', desc: '개발자·해커·수리공, 분석적인 취미인' },
+        { n: '09', cat: '인간', name: '평행시간선 인간', desc: '미묘한 문화 차이, 낯선 소지품·앱 적응 혼란' },
+        { n: '10', cat: '인간', name: '백지 신규 개체', desc: '기억이 비어 있는 느낌, 낯설지만 호기심 많음' },
+        { n: '11', cat: '수인', name: '대형견 수인', desc: '리트리버·사모예드·셰퍼드, 표정 풍부한 귀·꼬리' },
+        { n: '12', cat: '수인', name: '늑대 수인', desc: '단단한 체구, 날카로운 송곳니, 예민한 청각·후각' },
+        { n: '13', cat: '수인', name: '여우 수인', desc: '여우눈, 풍성한 꼬리, 눈치 빠른 기민함' },
+        { n: '14', cat: '수인', name: '고양이 수인', desc: '유연한 몸선, 반응 빠른 동공, 날렵한 귀·꼬리' },
+        { n: '15', cat: '수인', name: '맹수 고양이과 수인', desc: '흑표범·사자·호랑이, 묵직한 체격과 시선' },
+        { n: '16', cat: '수인', name: '소동물 수인', desc: '토끼·다람쥐·햄스터, 아담한 체구, 쫑긋한 귀' },
+        { n: '17', cat: '수인', name: '초식 뿔 수인', desc: '사슴·양·염소, 뿔, 순한 인상 또는 조용한 고집' },
+        { n: '18', cat: '수인', name: '곰/너구리/판다 수인', desc: '넓고 듬직한 체격, 높은 체온, 느긋함' },
+        { n: '19', cat: '수인', name: '조류 수인', desc: '까마귀·매·부엉이, 날개·깃털 포인트, 좋은 시력' },
+        { n: '20', cat: '수인', name: '파충류 수인', desc: '뱀·도마뱀, 세로동공, 서늘한 피부, 온기에 끌림' },
+        { n: '21', cat: '인외', name: '악마/마족', desc: '뿔, 가느다란 꼬리, 능글맞거나 유혹적인 기질' },
+        { n: '22', cat: '인외', name: '천사/타락천사', desc: '날개, 희미한 후광 흔적, 결벽 또는 초연함' },
+        { n: '23', cat: '인외', name: '뱀파이어', desc: '창백한 피부, 송곳니, 빛 예민, 온기와 맥박에 끌림' },
+        { n: '24', cat: '인외', name: '용/교룡', desc: '은은한 비늘, 뿔, 오만하고 여유로운 존재감' },
+        { n: '25', cat: '인외', name: '인어/해신 계열', desc: '은은한 비늘 윤기, 습기 선호, 서늘한 수분감' },
+        { n: '26', cat: '인외', name: '동양 요괴', desc: '구미호·도깨비·정령, 기묘한 매력' },
+        { n: '27', cat: '인외', name: '유령/영체/사신', desc: '서늘한 한기, 조용한 발소리, 살짝 반투명한 끝단' },
+        { n: '28', cat: '인외', name: '오브젝헤드', desc: '일상 사물 머리, 깜빡임·표시등·기계음으로 감정 표현' },
+        { n: '29', cat: '인외', name: '안드로이드/사이보그', desc: '부분 합성 관절·플레이트, 미세한 전자음, 실용성' },
+        { n: '30', cat: '인외', name: '엘드리치/촉수/슬라임 이형', desc: '비정형 특성, 인간 자세를 어설프거나 흥미롭게 모방' }
+      ];
+
+      const AXIS_2 = [
+        { n: '01', name: '다정·헌신형', desc: '세심하게 챙기고 쉽게 미소 지음' },
+        { n: '02', name: '능글·장난형', desc: '가벼운 티키타카, 적당히 선을 찔러 반응 관찰' },
+        { n: '03', name: '무뚝뚝 츤데레', desc: '말수 적음, 조용한 실무 행동으로 챙김' },
+        { n: '04', name: '성실 대형견형', desc: '협조적·직관적, 진심 칭찬에 바로 풀림' },
+        { n: '05', name: '까칠·예민형', desc: '처음엔 날 선 방어, 의지하면 서서히 부드러워짐' },
+        { n: '06', name: '명랑 허당형', desc: '텐션 높음, 무해한 사고 유발, 미워하기 어려움' },
+        { n: '07', name: '나른 자유인형', desc: '저전력 느긋 모드, 자기 페이스대로 처리' },
+        { n: '08', name: '조용한 집착형', desc: '겉으론 침착, 은근한 영역 표시와 거리 감시' },
+        { n: '09', name: '오만·자존심형', desc: '높은 자존감과 꼿꼿한 태도, 흐트러질 때 매력' },
+        { n: '10', name: '계산적 책략가', desc: '상냥한 겉모습 뒤로 판을 조용히 유리하게 유도' },
+        { n: '11', name: '과묵한 관찰자', desc: '말은 적지만 습관·취향·작은 버릇을 다 기억' },
+        { n: '12', name: '뻔뻔한 무임승차형', desc: '공유 공간에 당연하다는 듯 스며드는 생활 자신감' },
+        { n: '13', name: '쿨·분석형', desc: '평정심 유지, 논리적, 감정에 잘 흔들리지 않음' },
+        { n: '14', name: '불안·애정갈구형', desc: '버려질까 걱정, 은근한 확신과 안심을 원함' },
+        { n: '15', name: '수줍·당황형', desc: '예의 과다 고민, 예상 밖 접근에 정지·얼굴 붉힘' },
+        { n: '16', name: '직진 불도저형', desc: '밀당 생략, 호감과 요구를 곧바로 말함' },
+        { n: '17', name: '잔소리 살림꾼', desc: '투덜대면서 밥·집안일·컨디션을 꼼꼼히 정리' },
+        { n: '18', name: '퇴폐·나른 매력형', desc: '나른하고 여유로운 기색, 느릿한 물리적 거리감' },
+        { n: '19', name: '건방진 반항아', desc: '딱딱한 지시·일정에 건조한 태도로 반발' },
+        { n: '20', name: '단정한 신사형', fName: '단정한 숙녀형', desc: '꾸준한 매너와 편안한 거리 조절' },
+        { n: '21', name: '승부욕 도발형', desc: '아픈 데를 슬쩍 찌르며 내기하듯 반응 유도' },
+        { n: '22', name: '무기력 부유형', desc: '자기 운이나 편안함에 무덤덤, 옅은 부유감' },
+        { n: '23', name: '거래주의 현실파', desc: '호의·식사·집안일을 깔끔한 교환 조건으로 계산' },
+        { n: '24', name: '급발진 갭반전형', desc: '평소 온순하다가 특정 선·트리거를 밟으면 돌변' }
+      ];
+
+      const AXIS_3 = [
+        { n: '01', age: '20대 초', build: '슬렌더', face: '강아지상', marker: '촉촉한 눈·밝은 머리' },
+        { n: '02', age: '20대 중', build: '잔근육 슬림', face: '고양이상', marker: '날카로운 턱선·무쌍·피어싱' },
+        { n: '03', age: '20대 후', build: '넓은 어깨 탄탄', face: '늑대상', marker: '젖은 흑발·낮은 눈썹' },
+        { n: '04', age: '30대 초', build: '장신 모델 체형', face: '여우상', marker: '접히는 눈웃음·긴 속눈썹' },
+        { n: '05', age: '30대 중', build: '중후한 근육질', face: '호랑이상', marker: '굵은 이목구비·작은 흉터' },
+        { n: '06', age: '20대 초', build: '아담 보통 체격', face: '토끼상', marker: '흰 피부·혈색 좋은 입술' },
+        { n: '07', age: '20대 후', build: '가느다란 탄탄 근육', face: '뱀상', marker: '차분하고 섬세한 선·가는 목' },
+        { n: '08', age: '30대 초', build: '균형 클래식', face: '사슴상', marker: '온화한 눈매·따뜻한 갈색 머리' },
+        { n: '09', age: '30대 후', build: '듬직한 넓은 체구', face: '곰상', marker: '옅은 수염·거친 손·넓은 등', fMarker: '차분한 눈매·거친 손·단단한 등' },
+        { n: '10', age: '20대 중', build: '균형 운동 체형', face: '매상', marker: '예리한 시선·리프/숏컷' },
+        { n: '11', age: '20대 후', build: '나른한 슬림', face: '피곤한 미남형', fFace: '피곤한 미인형', marker: '옅은 다크서클·풀어진 깃' },
+        { n: '12', age: '30대 초', build: '역삼각형 체격', face: '차가운 냉미남', fFace: '차가운 냉미녀', marker: '금속테·뿔테 안경' },
+        { n: '13', age: '20대 초', build: '소년미 아담', fBuild: '앳되고 아담', face: '귀여운 둥근상', marker: '복슬한 머리·생기 있는 표정' },
+        { n: '14', age: '30대 중', build: '군살 없는 슬림', face: '퇴폐 섹시상', marker: '목덜미 점·젖은 반묶음 장발' },
+        { n: '15', age: '20대 후', build: '탄력 운동 체형', face: '호감형 쾌남', fFace: '호감형 미인', marker: '태닝 피부·환한 미소' },
+        { n: '16', age: '30대 초', build: '장신 슬렌더', face: '귀족 냉미남', fFace: '귀족 냉미녀', marker: '은발·백발·연금발' },
+        { n: '17', age: '20대 중', build: '거친 피지컬', face: '반항적 미남', fFace: '반항적 미녀', marker: '눈썹 스크래치·넘긴 젖은 앞머리' },
+        { n: '18', age: '30대 후', build: '수트핏 샤프', face: '엘리트 여우믹스', marker: '깔끔한 가르마·클래식 시계' },
+        { n: '19', age: '20대 초', build: '여리하고 유연', face: '중성적 미인', marker: '긴 속눈썹·맑은 눈동자' },
+        { n: '20', age: '30대 초', build: '야성 근육질', face: '이국적 거친 인상', marker: '깊은 눈매·투박한 액세서리' }
+      ];
+
+      const AXIS_4 = [
+        { n: '01', name: '담백한 현대 반말', endings: ['~해', '~야', '~지', '~어'], line: '어, 미안. 차 보닛 생각보다 단단하네. 많이 찌그러졌어?', dryLine: '어, 미안. 주변은 비 오는데 여기만 말짱하네. 보닛은 괜찮아?' },
+        { n: '02', name: '다정·부드러운 해요체', endings: ['~예요', '~세요', '~할까요?', '~죠'], line: '많이 놀라셨죠? 수건 하나만 주시면 바닥 물기부터 닦을게요.', dryLine: '많이 놀라셨죠? 다행히 옷은 안 젖었는데, 괜찮으세요?' },
+        { n: '03', name: '각 잡힌 하십시오체', endings: ['~습니다', '~습니까', '~겠습니다'], line: '22시 30분 불시착 확인했습니다. 파손 내역 말씀해 주시면 변상하겠습니다.', dryLine: '22시 30분 착지 확인했습니다. 건기형이라 물기는 없습니다만, 수리비 청구해 주십시오.' },
+        { n: '04', name: '나른하고 풀린 반말', endings: ['~래', '~그냥', '~응', '~어'], line: '으응… 지붕이 생각보다 아늑하네. 나 그냥 3분만 더 누워 있을래.', dryLine: '으응… 여기만 바짝 말라서 눕기 딱 좋네. 조금만 이러고 있을래.' },
+        { n: '05', name: '능글맞은 반존대', endings: ['~죠', '~는데요', '~잖아요', '~네'], line: '착지 폼 꽤 괜찮죠? 기왕 보닛까지 밟은 거 일단 안으로 들일 거잖아요.', dryLine: '비 한 방울 안 맞고 착지했는데요, 이 정도면 VIP 대접받아야 하는 거잖아요.' },
+        { n: '06', name: '생기·애교 섞인 해요체', endings: ['~할게요', '~거든요', '~맞죠?'], line: '우와, 여기 천창 진짜 예쁘거든요! 방금 깬 건 제가 꼭 고칠게요, 맞죠?', dryLine: '우와, 여기만 완전 뽀송하거든요! 신발도 안 젖었으니까 들어가도 되죠?' },
+        { n: '07', name: '짧고 무뚝뚝한 단답 반말', endings: ['~응', '~아니', '~됐어', '~어'], line: '괜찮아. 안 다쳤어. …보닛 수리비 청구서 줘.', dryLine: '안 젖었어. 괜찮아. …일단 비켜.' },
+        { n: '08', name: '까칠하고 톡 쏘는 해요체', endings: ['~거든요', '~잖아요', '~하세요'], line: '저도 떨어지고 싶어서 떨어진 거 아니거든요? 우산부터 좀 씌워 주세요.', dryLine: '건기형이라 옷은 멀쩡하거든요? 그보다 저 실외기 좀 치우세요.' },
+        { n: '09', name: '거칠고 틱틱대는 반말', endings: ['~냐?', '~뭐야', '~좀'], line: '아 씨, 아스팔트 존나 차갑네. 야, 여기 구청 어디 쪽이냐?', dryLine: '뭐야, 비는 다 피해 놓고 바닥은 왜 이리 딱딱하냐? 야, 수건은 됐고 물 좀.' },
+        { n: '10', name: '매끈한 영업용 존댓말', endings: ['~하실래요?', '~드립니다', '~어떠세요?'], line: '늦은 밤 실례드립니다. 파손 견적 보시고 임시 보호 계약 진행해 보실래요?', dryLine: '쾌적한 건기형 착지 인사드립니다. 천창 수리 대신 7일 동거 옵션 어떠세요?' },
+        { n: '11', name: '조심스럽고 소심한 해요체', endings: ['~죄송해요', '~저기', '~괜찮으세요?'], line: '저기… 정말 죄송해요. 혹시 빨래 건조대 많이 휘었나요… 괜찮으세요?', dryLine: '저기… 죄송해요. 다행히 물기는 없는데, 지붕은 괜찮으세요?' },
+        { n: '12', name: '단정하고 격식 있는 존댓말', endings: ['~실례합니다', '~군요', '~부탁드립니다'], line: '늦은 밤에 실례합니다. 7일 신고 절차는 내일 오전 중으로 부탁드립니다.', dryLine: '늦은 밤 실례합니다. 주변과 달리 건조한 구역이군요. 안내 부탁드립니다.' },
+        { n: '13', name: '쿨하고 건조한 단답 존댓말', endings: ['~끝입니다', '~알겠습니다', '~필요 없어요'], line: '알겠습니다. 사진 찍어 두세요. 변명은 필요 없어요, 여기까지면 끝입니다.', dryLine: '옷은 안 젖었습니다. 수건은 필요 없어요. 신고 절차만 진행하면 끝입니다.' },
+        { n: '14', name: '장난스럽고 깐족대는 반말', endings: ['~진짜?', '~웃기네', '~그래?'], line: '진짜? 하필 네 집 실외기 위로 떨어지냐? 야, 이거 운명 아니냐, 웃기네.', dryLine: '진짜? 비 오는데 나만 뽀송한 거 웃기네. 너도 우산 접어, 그래?' },
+        { n: '15', name: '낮고 나른한 밀착형 반말', endings: ['~어때', '~괜찮아?', '~봐'], line: '많이 놀랐어? 가까이 와 봐, 어디 튄 데 없나 먼저 볼게.', dryLine: '어때, 나 하나도 안 젖었지? 가까이 와서 만져 봐, 괜찮아?' },
+        { n: '16', name: '덤덤한 논리형 해요체', endings: ['~그러니까요', '~이유가 뭐죠?', '~합리적이네요'], line: '그러니까요, 감속 부력막 탓에 충격은 건물 몫입니다. 실내 대피가 합리적이네요.', dryLine: '그러니까요, 국지 건기형이라 젖지 않은 이유는 뭐죠? 일단 들어가면 합리적이네요.' }
+      ];
+
+      const EMBLEMS = {
+        '인간': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+        '수인': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10 4 4l5 3h6l5-3-2 6"/><path d="M6 10a6 6 0 0 0 12 0"/><circle cx="9.5" cy="12" r="0.8" fill="currentColor"/><circle cx="14.5" cy="12" r="0.8" fill="currentColor"/><path d="M10.5 15.5c1 .8 2 .8 3 0"/></svg>',
+        '인외': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 6.4L21 11l-6.4 2.6L12 20l-2.6-6.4L3 11l6.4-2.6L12 2z"/></svg>',
+        '오브젝헤드': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M9 10v4"/><path d="M15 10v4"/><path d="M8 21h8"/><path d="M12 18v3"/></svg>'
+      };
+
+      const state = {
+        mode: 'namwoo',
+        current: null,
+        history: []
+      };
+
+      const ticketEl = document.getElementById('ticket');
+      const modeBtns = document.querySelectorAll('#simulator .seg-btn[data-mode]');
+      const rollBtn = document.getElementById('rollBtn');
+      const historyBar = document.getElementById('historyBar');
+      const historyList = document.getElementById('historyList');
+
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function peName(p) { return state.mode === 'yeowoo' && p.fName ? p.fName : p.name; }
+      function apOf(a) {
+        return {
+          age: a.age,
+          build: state.mode === 'yeowoo' && a.fBuild ? a.fBuild : a.build,
+          face: state.mode === 'yeowoo' && a.fFace ? a.fFace : a.face,
+          marker: state.mode === 'yeowoo' && a.fMarker ? a.fMarker : a.marker
+        };
+      }
+
+      function computeInsight(c) {
+        if (c.weather === '건기형' && c.species.n === '25') {
+          return '건기형 × 해양계 · 비 한 방울 안 젖어서 혼자 시무룩할 수분 부족 조합.';
+        }
+        if (c.species.n === '28' && c.speech.n === '10') {
+          return '오브젝헤드 × 영업용 존댓말 · 화면에 웃음 표시 띄우며 계약서 내밀 조합.';
+        }
+        if ((c.appearance.n === '12' || c.appearance.n === '16') && c.speech.n === '06') {
+          return '냉미남/냉미녀 × 애교 해요체 · 얼굴은 차가운데 말투는 통통 튀는 갭모에.';
+        }
+        if (c.personality.n === '03' && c.speech.n === '06') {
+          return '무뚝뚝 츤데레 × 애교 해요체 · 툴툴대면서 끝은 상큼하게 맺는 반전 매력.';
+        }
+        if (c.species.n === '21' && (c.speech.n === '11' || c.speech.n === '03')) {
+          return '악마/마족 × 각 잡힌/소심한 말투 · 뿔 달고 예의 바르게 사과하는 갭모에.';
+        }
+        if (c.weather === '건기형') {
+          return '건기형 특이 착지 · 주변은 비 오는데 본인 옷만 뽀송하게 도착.';
+        }
+        if (c.species.n === '28') {
+          return '오브젝헤드 · 감정은 깜빡임·표시등·기계음으로, 말투는 현대 구어체로!';
+        }
+        if (c.species.n === '09') {
+          return '평행시간선 인간 · 낯선 물건·제도 얘기에 「강수 후유증」 떡밥이 스칠지도?';
+        }
+        return c.species.cat + ' × ' + c.speech.name + ' · 종족과 말투가 독립적으로 굴러가는 2030 현대 입말.';
+      }
+
+      function renderTicket() {
+        const c = state.current;
+        if (!c) return;
+        const pe = peName(c.personality);
+        const ap = apOf(c.appearance);
+        const isObj = c.species.n === '28';
+        const isDry = c.weather === '건기형';
+
+        document.getElementById('ticketMeta').textContent = '#OBS-' + c.code + ' · 관측 시각 22:30';
+        document.getElementById('gradeBadge').textContent = state.mode === 'yeowoo' ? '여우(女雨)' : c.grade;
+        const wb = document.getElementById('weatherBadge');
+        wb.textContent = c.weather;
+        wb.className = 't-badge' + (isDry ? ' dry' : '');
+
+        const emb = document.getElementById('emblem');
+        emb.className = 'emblem cat-' + c.species.cat;
+        emb.innerHTML = isObj ? EMBLEMS['오브젝헤드'] : EMBLEMS[c.species.cat];
+        document.getElementById('genderChip').textContent = state.mode === 'yeowoo' ? '여우' : '남우';
+
+        document.getElementById('ticketSub').textContent =
+          c.species.cat + ' · #' + c.species.n + ' × #' + c.personality.n;
+        document.getElementById('ticketHeadline').textContent = c.species.name + ' × ' + pe;
+        document.getElementById('insightBadge').textContent = computeInsight(c);
+
+        document.getElementById('a1Num').textContent = '#' + c.species.n;
+        const a1Cat = document.getElementById('a1Cat');
+        a1Cat.textContent = c.species.cat;
+        a1Cat.className = 'cat-tag cat-' + c.species.cat;
+        document.getElementById('a1Name').textContent = c.species.name;
+        document.getElementById('a1Desc').textContent = c.species.desc;
+
+        document.getElementById('a2Num').textContent = '#' + c.personality.n;
+        document.getElementById('a2Name').textContent = pe;
+        document.getElementById('a2Desc').textContent = c.personality.desc;
+
+        document.getElementById('a3Num').textContent = '#' + c.appearance.n;
+        document.getElementById('a3Tags').innerHTML = [
+          '나이대: ' + ap.age,
+          '체격: ' + ap.build,
+          '얼굴상: ' + (isObj ? '사물 머리' : ap.face),
+          '포인트: ' + (isObj ? '표시등·디스플레이' : ap.marker)
+        ].map(function (t) { return '<span class="micro-tag">' + t + '</span>'; }).join('');
+        document.getElementById('a3Note').textContent = isObj
+          ? '오브젝헤드는 나이대·체격만 반영하며 얼굴은 사물 디테일로 치환됩니다.'
+          : (state.mode === 'yeowoo' ? '여우 모드: 성인 여성형 인상으로 자동 치환 표시 중' : 'Axis 3 원문 기반 외모 태그');
+
+        document.getElementById('a4Num').textContent = '#' + c.speech.n;
+        document.getElementById('a4Name').textContent = c.speech.name;
+        document.getElementById('a4Endings').innerHTML = c.speech.endings
+          .map(function (e) { return '<span class="end-chip">' + e + '</span>'; }).join('');
+
+        let cue = '';
+        if (isObj) cue = '<span class="stage-cue">(표시등이 짧게 깜빡이며)</span>';
+        else if (isDry) cue = '<span class="stage-cue">(뽀송한 옷차림을 털며)</span>';
+        const line = isDry ? c.speech.dryLine : c.speech.line;
+        document.getElementById('dialogueText').innerHTML = cue + '“' + line + '”';
+      }
+
+      function renderHistory() {
+        if (state.history.length <= 1) { historyBar.hidden = true; return; }
+        historyBar.hidden = false;
+        historyList.innerHTML = state.history.map(function (item, idx) {
+          const isCur = state.current && state.current.code === item.code;
+          return '<button type="button" class="hist-pill' + (isCur ? ' active' : '') + '" data-idx="' + idx + '">' +
+            '#OBS-' + item.code + ' ' + item.species.name + ' · ' + peName(item.personality) +
+            '</button>';
+        }).join('');
+        historyList.querySelectorAll('.hist-pill').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-idx'));
+            if (state.history[idx]) {
+              state.current = state.history[idx];
+              renderTicket();
+              renderHistory();
+            }
+          });
+        });
+      }
+
+      function roll(initial) {
+        const run = function () {
+          const next = {
+            code: String(Math.floor(Math.random() * 9000) + 1000),
+            grade: pick(GRADES_M),
+            weather: pick(WEATHERS),
+            species: pick(AXIS_1),
+            personality: pick(AXIS_2),
+            appearance: pick(AXIS_3),
+            speech: pick(AXIS_4)
+          };
+          state.current = next;
+          state.history.unshift(next);
+          if (state.history.length > 6) state.history.pop();
+          renderTicket();
+          renderHistory();
+          ticketEl.classList.remove('rolling');
+        };
+        if (initial) run();
+        else { ticketEl.classList.add('rolling'); setTimeout(run, 110); }
+      }
+
+      modeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.mode = btn.getAttribute('data-mode');
+          modeBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderTicket();
+          renderHistory();
+        });
+      });
+
+      rollBtn.addEventListener('click', function () { roll(false); });
+
+      document.getElementById('copyTicketBtn').addEventListener('click', function () {
+        const c = state.current;
+        if (!c) return;
+        const ap = apOf(c.appearance);
+        const isDry = c.weather === '건기형';
+        const text = [
+          '[남우 주의보 관측 전표 #OBS-' + c.code + ']',
+          '- 구분: ' + (state.mode === 'yeowoo' ? '여우(女雨)' : c.grade) + ' / ' + c.weather,
+          '- Axis 1 종족: #' + c.species.n + ' [' + c.species.cat + '] ' + c.species.name,
+          '- Axis 2 성격: #' + c.personality.n + ' ' + peName(c.personality),
+          '- Axis 3 외모: #' + c.appearance.n + ' ' + ap.age + ' / ' + ap.build + ' / ' + ap.face + ' / ' + ap.marker,
+          '- Axis 4 말투: #' + c.speech.n + ' ' + c.speech.name + ' (' + c.speech.endings.join(', ') + ')',
+          '- 한줄평: ' + computeInsight(c),
+          '- 첫 대사: "' + (isDry ? c.speech.dryLine : c.speech.line) + '"'
+        ].join('\n');
+        copyText(text, function (ok) { if (ok) showToast('전표 복사됨'); });
+      });
+
+      roll(true);
+
+      /* ---------------------------------------------------------------------
+         Interactive Lorebook Checklist
+         --------------------------------------------------------------------- */
+      document.querySelectorAll('#loreChecklist .check-row').forEach(function (row) {
+        function toggle() {
+          const on = row.classList.toggle('checked');
+          row.setAttribute('aria-checked', String(on));
+        }
+        row.addEventListener('click', toggle);
+        row.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         Copy Buttons (Yeowoo & Hiatus User Notes)
+         --------------------------------------------------------------------- */
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const el = document.getElementById(btn.getAttribute('data-copy'));
+          if (!el) return;
+          copyText(el.textContent.trim(), function (ok) {
+            if (!ok) return;
+            const prev = btn.textContent;
+            btn.classList.add('copied');
+            btn.textContent = '복사됨';
+            showToast('복사됨');
+            setTimeout(function () {
+              btn.classList.remove('copied');
+              btn.textContent = prev;
+            }, 1500);
+          });
+        });
+      });
+
+      /* ---------------------------------------------------------------------
+         FAQ Accordion
+         --------------------------------------------------------------------- */
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(function (item) {
+        const btn = item.querySelector('.faq-btn');
+        btn.addEventListener('click', function () {
+          const open = item.classList.contains('open');
+          faqItems.forEach(function (other) {
+            other.classList.remove('open');
+            other.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+          });
+          if (!open) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
