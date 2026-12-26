@@ -2120,7 +2120,7 @@
         const isDry = c.weather === '건기형';
         const text = [
           '[남우 주의보 관측 전표 #OBS-' + c.code + ']',
-          '- 구분: ' + (state.mode === 'yeowoo' ? '여우(女雨)' : c.grade) + ' / ' + c.weather,
+          '- 구분: ' + (state.mode === 'yeowoo' ? '성인 여성 강수체(女雨, 성별만 지정; 종족은 아래 1축 유지)' : c.grade) + ' / ' + c.weather,
           '- Axis 1 종족: #' + c.species.n + ' [' + c.species.cat + '] ' + c.species.name,
           '- Axis 2 성격: #' + c.personality.n + ' ' + peName(c.personality),
           '- Axis 3 외모: #' + c.appearance.n + ' ' + ap.age + ' / ' + ap.build + ' / ' + ap.face + ' / ' + ap.marker,
